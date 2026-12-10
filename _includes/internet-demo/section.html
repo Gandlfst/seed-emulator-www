@@ -1,0 +1,72 @@
+{% assign demo_data = site.data.internet.demo %}
+{% case include.kind %}
+{% when "architecture" %}
+  <div class="internet-architecture-player" data-architecture-player>
+    <div class="internet-architecture-visual">
+      <div class="internet-architecture-rack">
+        {% include internet-demo/architecture-rack.svg %}
+      </div>
+      <div class="internet-topology-surface" data-architecture-topology role="img" aria-label="Network topology with application services">
+        <canvas width="1280" height="720" aria-hidden="true"></canvas>
+        <svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="internet-player-controls" data-clip-controls role="group" aria-label="Animation playback">
+      <button type="button" data-clip-toggle title="Play animation" aria-label="Play animation">
+        <i class="fa fa-play" aria-hidden="true"></i>
+      </button>
+      <button type="button" data-clip-restart title="Restart animation" aria-label="Restart animation">
+        <i class="fa fa-repeat" aria-hidden="true"></i>
+      </button>
+      <input type="range" data-clip-seek min="0" max="12" step="0.1" value="0" aria-label="Animation progress" aria-valuetext="0:00 / 0:12">
+      <span class="internet-player-time" data-clip-time aria-hidden="true">0:00 / 0:12</span>
+      <button type="button" data-clip-fullscreen title="Full screen" aria-label="Full screen" hidden>
+        <span data-clip-expand>{% include shared/icon.html name="maximize" %}</span>
+        <span data-clip-contract hidden>{% include shared/icon.html name="minimize" %}</span>
+      </button>
+    </div>
+  </div>
+{% when "university" %}
+  <ul class="internet-application-grid">
+    {% for area in demo_data.applications %}
+      <li>
+        <a href="{{ '/internet-emulator/case-studies/' | relative_url }}#{{ area.id }}">
+          <i class="fa {{ area.icon }}" aria-hidden="true"></i>
+          <h3>{% include shared/localized.html en=area.title zh=area.title_zh %}</h3>
+          <p>{% include shared/localized.html en=area.topics zh=area.topics_zh %}</p>
+          <span class="internet-application-arrow">{% include shared/icon.html name="arrow" %}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% when "enterprise" %}
+  <ol class="internet-defense-flow" aria-label="Mirage research workflow">
+    <li><span>01</span>{% include shared/localized.html en="Simulated business services" zh="仿真企业服务" %}</li>
+    <li><span>02</span>{% include shared/localized.html en="Isolated decoy environment" zh="隔离诱饵环境" %}</li>
+    <li><span>03</span>{% include shared/localized.html en="Interaction and resource measurements" zh="交互与资源消耗测量" %}</li>
+  </ol>
+{% when "adoption" %}
+  <div class="internet-adoption">
+    <div>
+      {% for group in demo_data.institutions %}
+        <section class="internet-institutions">
+          <h3>{% include shared/localized.html en=group.title zh=group.title_zh %} <span>{{ group.names.size }}</span></h3>
+          <ul>
+            {% for institution in group.names %}
+              <li><strong>{{ institution.first }}</strong><small>{{ institution.last }}</small></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+    <aside class="internet-adoption-stats">
+      <h3>GitHub</h3>
+      <dl>
+        <div><dt>{% include shared/localized.html en="Public repositories using SEED" zh="使用 SEED 的公开仓库" %}</dt><dd>8</dd></div>
+        <div><dt>Forks</dt><dd>123</dd></div>
+        <div><dt>Stars</dt><dd>293</dd></div>
+      </dl>
+      <small>{% include shared/localized.html en="Counts from the project presentation." zh="数据为项目演示材料中的快照。" %}</small>
+    </aside>
+  </div>
+{% endcase %}

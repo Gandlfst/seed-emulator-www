@@ -273,13 +273,12 @@ layout: null
 .portal-not-found > p { margin-bottom: 20px; }
 .portal-not-found h1 { margin-bottom: 20px; }
 
-/* 14. Project screenshots: readable captions and uncropped images. */
+/* 14. Project screenshots: titles and uncropped images. */
 .screenshot-gallery { display: grid; gap: 32px; }
 .emulator-screenshot { margin: 0; min-width: 0; }
 .emulator-screenshot > a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .emulator-screenshot img { display: block; width: 100%; max-height: 560px; object-fit: contain; }
-.emulator-screenshot figcaption { padding-top: 16px; }
-.emulator-screenshot figcaption p { margin-top: 8px; color: var(--muted); }
+.emulator-screenshot figcaption { margin-bottom: 12px; }
 
 /* GitHub avatars retain the existing circular card dimensions. */
 .team-member-avatar { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }

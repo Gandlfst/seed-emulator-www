@@ -3,3 +3,7 @@
 <script src="{{ '/js/site.js' | relative_url }}" defer></script>
 <script src="{{ '/js/site-language.js' | relative_url }}" defer></script>
 {% if include.examples %}<script src="{{ '/js/examples.js' | relative_url }}" defer></script>{% endif %}
+{% if page.internet_demo %}
+  {% if page.project == 'internet' %}<script src="{{ '/js/internet-architecture-scenes.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
+  <script src="{{ '/js/internet-demo.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% endif %}

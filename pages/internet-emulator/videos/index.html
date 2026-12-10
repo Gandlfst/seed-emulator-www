@@ -1,0 +1,23 @@
+---
+permalink: /internet-emulator/videos/
+layout: default
+title: Videos
+title_zh: 视频
+description: Recorded SEED Internet Emulator demonstrations.
+description_zh: SEED 互联网仿真器实验录像。
+nav_key: internet
+internet_demo: true
+---
+<div class="container internet-resource-page">
+  {% include internet-demo/resource-header.html %}
+  <section class="internet-media-pair" aria-label="Recorded demonstrations">
+    {% for item in site.data.internet.demo.videos %}
+      {% assign asset = item.file | prepend: '/assets/demo/internet/' %}
+      <figure class="internet-media" id="{{ item.id }}">
+        <figcaption>{% include shared/localized.html en=item.title zh=item.title_zh %}</figcaption>
+        <video class="internet-media-screen" controls playsinline preload="none" poster="{{ asset | append: '-poster.jpg' | relative_url }}" src="{{ asset | append: '.mp4' | relative_url }}" aria-label="{{ item.title | escape }}"
+          data-en-label="{{ item.title | escape }}" data-zh-label="{{ item.title_zh | default: item.title | escape }}"></video>
+      </figure>
+    {% endfor %}
+  </section>
+</div>
