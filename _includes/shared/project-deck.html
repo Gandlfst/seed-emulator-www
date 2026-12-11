@@ -92,7 +92,12 @@
               {% for recording in slide.recordings %}
                 <figure class="deck-recording">
                   <video controls playsinline preload="none" width="1280" height="720"
-                    src="{{ recording.src | relative_url }}" poster="{{ recording.poster | relative_url }}"
+                    src="{{ recording.src_en | default: recording.src | relative_url }}"
+                    poster="{{ recording.poster_en | default: recording.poster | relative_url }}"
+                    {% if recording.src_en %}
+                      data-en-video="{{ recording.src_en | relative_url }}" data-zh-video="{{ recording.src | relative_url }}"
+                      data-en-poster="{{ recording.poster_en | default: recording.poster | relative_url }}" data-zh-poster="{{ recording.poster | relative_url }}"
+                    {% endif %}
                     aria-label="{{ recording.title | escape }}"
                     data-en-label="{{ recording.title | escape }}" data-zh-label="{{ recording.title_zh | default: recording.title | escape }}"></video>
                 </figure>
